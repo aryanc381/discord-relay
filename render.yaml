@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: discord-relay
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python relay.py
+    healthCheckPath: /health
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: WEBHOOK_URL
+        sync: false
